@@ -1,0 +1,29 @@
+{
+  "name": "@onecard/engine",
+  "version": "0.1.0",
+  "description": "OneCard pure TypeScript game engine (cards, rules, state machine, bots). No I/O, no framework imports.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:property": "ONECARD_PROPERTY_RUNS=10000 vitest run --coverage.enabled=false tests/property.test.ts",
+    "test:golden:regen": "vitest run --coverage.enabled=false tests/golden.generate.test.ts",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^3.0.0",
+    "fast-check": "^4.0.0",
+    "vitest": "^3.0.0"
+  }
+}
