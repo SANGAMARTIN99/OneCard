@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: Engine (typecheck, lint, tests, coverage)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit + golden + smoke tests (with coverage thresholds)
+        run: pnpm --filter @onecard/engine exec vitest run --coverage
+
+      - name: Property tests (10,000 games per variant)
+        run: pnpm --filter @onecard/engine test:property
+
+  backend:
+    name: Protocol + Host + Server (tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Protocol tests (schema validation + engine parity)
+        run: pnpm --filter @onecard/protocol test
+
+      - name: Host tests (timers, takeover, reconnect — fake timers)
+        run: pnpm --filter @onecard/host test
+
+      - name: Server integration (4-client seeded game, secrecy)
+        run: pnpm --filter @onecard/server test
+
+  mobile:
+    name: Mobile (typecheck + logic tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck (strict)
+        run: pnpm --filter @onecard/mobile typecheck
+
+      - name: Logic tests (store, event queue, LocalTransport)
+        run: pnpm --filter @onecard/mobile test
+
