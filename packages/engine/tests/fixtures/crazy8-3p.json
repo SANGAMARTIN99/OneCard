@@ -1,0 +1,248 @@
+{
+  "seed": "golden-v1",
+  "variant": "crazy8",
+  "players": [
+    "a",
+    "b",
+    "c"
+  ],
+  "actions": 15,
+  "endedByCap": false,
+  "winners": [
+    "c"
+  ],
+  "finalHandCounts": [
+    4,
+    3,
+    0
+  ],
+  "events": [
+    {
+      "type": "played",
+      "seq": 1,
+      "playerId": "c",
+      "card": {
+        "id": "d0-H-7",
+        "suit": "H",
+        "rank": "7"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 1,
+      "seat": 0
+    },
+    {
+      "type": "drawn",
+      "seq": 2,
+      "playerId": "a",
+      "count": 3
+    },
+    {
+      "type": "played",
+      "seq": 3,
+      "playerId": "a",
+      "card": {
+        "id": "d0-H-10",
+        "suit": "H",
+        "rank": "10"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 3,
+      "seat": 1
+    },
+    {
+      "type": "played",
+      "seq": 4,
+      "playerId": "b",
+      "card": {
+        "id": "d0-H-J",
+        "suit": "H",
+        "rank": "J"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 4,
+      "seat": 2
+    },
+    {
+      "type": "played",
+      "seq": 5,
+      "playerId": "c",
+      "card": {
+        "id": "d0-H-4",
+        "suit": "H",
+        "rank": "4"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 5,
+      "seat": 0
+    },
+    {
+      "type": "played",
+      "seq": 6,
+      "playerId": "a",
+      "card": {
+        "id": "d0-C-4",
+        "suit": "C",
+        "rank": "4"
+      }
+    },
+    {
+      "type": "suitChanged",
+      "seq": 6,
+      "suit": "C",
+      "viaWild": false
+    },
+    {
+      "type": "turnPassed",
+      "seq": 6,
+      "seat": 1
+    },
+    {
+      "type": "played",
+      "seq": 7,
+      "playerId": "b",
+      "card": {
+        "id": "d0-C-A",
+        "suit": "C",
+        "rank": "A"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 7,
+      "seat": 2
+    },
+    {
+      "type": "played",
+      "seq": 8,
+      "playerId": "c",
+      "card": {
+        "id": "d0-C-3",
+        "suit": "C",
+        "rank": "3"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 8,
+      "seat": 0
+    },
+    {
+      "type": "played",
+      "seq": 9,
+      "playerId": "a",
+      "card": {
+        "id": "d0-C-5",
+        "suit": "C",
+        "rank": "5"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 9,
+      "seat": 1
+    },
+    {
+      "type": "drawn",
+      "seq": 10,
+      "playerId": "b",
+      "count": 2
+    },
+    {
+      "type": "played",
+      "seq": 11,
+      "playerId": "b",
+      "card": {
+        "id": "d0-C-Q",
+        "suit": "C",
+        "rank": "Q"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 11,
+      "seat": 2
+    },
+    {
+      "type": "played",
+      "seq": 12,
+      "playerId": "c",
+      "card": {
+        "id": "d0-C-8",
+        "suit": "C",
+        "rank": "8"
+      },
+      "chosenSuit": "D"
+    },
+    {
+      "type": "suitChanged",
+      "seq": 12,
+      "suit": "D",
+      "viaWild": true
+    },
+    {
+      "type": "lastCalled",
+      "seq": 12,
+      "playerId": "c"
+    },
+    {
+      "type": "turnPassed",
+      "seq": 12,
+      "seat": 0
+    },
+    {
+      "type": "played",
+      "seq": 13,
+      "playerId": "a",
+      "card": {
+        "id": "d0-D-5",
+        "suit": "D",
+        "rank": "5"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 13,
+      "seat": 1
+    },
+    {
+      "type": "played",
+      "seq": 14,
+      "playerId": "b",
+      "card": {
+        "id": "d0-D-4",
+        "suit": "D",
+        "rank": "4"
+      }
+    },
+    {
+      "type": "turnPassed",
+      "seq": 14,
+      "seat": 2
+    },
+    {
+      "type": "played",
+      "seq": 15,
+      "playerId": "c",
+      "card": {
+        "id": "d0-D-A",
+        "suit": "D",
+        "rank": "A"
+      }
+    },
+    {
+      "type": "finished",
+      "seq": 15,
+      "winners": [
+        "c"
+      ]
+    }
+  ]
+}
