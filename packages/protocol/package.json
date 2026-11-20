@@ -1,0 +1,28 @@
+{
+  "name": "@onecard/protocol",
+  "version": "0.1.0",
+  "description": "OneCard wire protocol: zod schemas for every client/host message, shared by the server, the room host, and the mobile app (spec §6).",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@onecard/engine": "workspace:*",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "vitest": "^3.0.0"
+  }
+}
