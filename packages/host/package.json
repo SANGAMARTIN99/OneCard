@@ -1,0 +1,28 @@
+{
+  "name": "@onecard/host",
+  "version": "0.1.0",
+  "description": "OneCard room controller (seating, ready-up, intent queue, turn timers, bot takeover, reconnect, per-player projections). Runs on the Node server, the host phone (Nearby), and in-app (vs bots).",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@onecard/engine": "workspace:*",
+    "@onecard/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "vitest": "^3.0.0"
+  }
+}
