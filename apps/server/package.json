@@ -1,0 +1,37 @@
+{
+  "name": "@onecard/server",
+  "version": "0.1.0",
+  "description": "OneCard online server: Fastify REST + Socket.IO realtime rooms (spec §7).",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/rate-limit": "^10.2.0",
+    "@onecard/engine": "workspace:*",
+    "@onecard/host": "workspace:*",
+    "@onecard/protocol": "workspace:*",
+    "fastify": "^5.2.0",
+    "jose": "^6.0.0",
+    "pino": "^10.0.0",
+    "socket.io": "^4.8.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "socket.io-client": "^4.8.0",
+    "tsx": "^4.19.0",
+    "vitest": "^3.0.0"
+  }
+}
