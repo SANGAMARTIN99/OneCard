@@ -1,0 +1,73 @@
+// OneCard persistence (spec §7). The runtime uses this only when
+// DATABASE_URL is set; rooms themselves stay in memory (packages/host).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  deviceId    String   @unique
+  name        String
+  avatarId    String   @default("av1")
+  xp          Int      @default(0)
+  level       Int      @default(1)
+  coins       Int      @default(0)
+  streak      Int      @default(0)
+  lastDailyAt DateTime? @db.Date
+  createdAt   DateTime @default(now())
+
+  stats       Stats?
+  cosmetics   UserCosmetic[]
+
+  @@index([deviceId])
+}
+
+model Stats {
+  userId           String   @id
+  gamesPlayed      Int      @default(0)
+  gamesWon         Int      @default(0)
+  byVariant        Json     @default("{}")
+  fastestWinTurns  Int?
+  cardsPlayed      Int      @default(0)
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Cosmetic {
+  id          String   @id
+  type        String   // cardBack | tableTheme | avatarFrame
+  unlockLevel Int      @default(1)
+  rarity      String   @default("common") // common | rare | epic | legendary
+  users       UserCosmetic[]
+}
+
+model UserCosmetic {
+  userId     String
+  cosmeticId String
+  equipped   Boolean  @default(false)
+  grantedAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cosmetic Cosmetic @relation(fields: [cosmeticId], references: [id], onDelete: Cascade)
+
+  @@id([userId, cosmeticId])
+}
+
+model GameResult {
+  id            String   @id @default(cuid())
+  roomCode      String
+  variant       String
+  rulesPresetId String
+  startedAt     DateTime
+  endedAt       DateTime
+  turns         Int      @default(0)
+  players       Json
+
+  @@index([endedAt])
+  @@index([roomCode])
+}
