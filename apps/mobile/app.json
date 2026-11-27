@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "OneCard",
+    "slug": "onecard",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "onecard",
+    "backgroundColor": "#0A1020",
+    "splash": {
+      "backgroundColor": "#0A1020"
+    },
+    "android": {
+      "package": "com.onecard.app",
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.onecard.app"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-audio"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
