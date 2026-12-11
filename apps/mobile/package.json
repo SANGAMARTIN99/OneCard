@@ -9,7 +9,8 @@
     "test:watch": "vitest",
     "start": "expo start --dev-client",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "build:apk": "cd android && ./gradlew assembleRelease"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.2",
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.3",
+    "babel-preset-expo": "~58.0.29",
     "typescript": "~6.0.3",
     "vitest": "^3.0.0"
   }
